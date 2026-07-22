@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EYVO AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+
+  <!-- SPLASH -->
+  <div class="screen active" id="splash">
+    <div class="logo-ring"><div class="logo-core"></div></div>
+    <div class="splash-word">EYVO<span style="color:var(--cyan)">AI</span></div>
+    <div class="splash-status" id="splashStatus">Preparando seu sistema de proteção…</div>
+    <div class="checklist" id="checklist">
+      <div class="check-item" data-i="0"><span class="dot"></span>Scanner de IA</div>
+      <div class="check-item" data-i="1"><span class="dot"></span>Verificação de câmera</div>
+      <div class="check-item" data-i="2"><span class="dot"></span>Verificação de localização</div>
+      <div class="check-item" data-i="3"><span class="dot"></span>Verificação de sensores</div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="screen" id="login">
+    <div class="eyebrow">Conta</div>
+    <h1 class="title">Entrar no EYVO</h1>
+    <p class="sub">Crie sua conta para ativar o monitoramento de fadiga e distração.</p>
+    <label class="field-label">Nome</label>
+    <input class="field" id="loginName" placeholder="Seu nome completo">
+    <label class="field-label">E-mail</label>
+    <input class="field" id="loginEmail" placeholder="voce@email.com">
+    <div class="spacer" style="min-height:20px"></div>
+    <button class="btn btn-primary" onclick="doLogin()">Criar conta e continuar</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" onclick="go('onboarding')">Entrar com Google</button>
+    <p class="sub" style="text-align:center; margin-top:16px; font-size:12px;">Sua conta fica salva neste dispositivo.</p>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div class="screen" id="onboarding">
+    <div class="ob-visual" id="obVisual"></div>
+    <div class="ob-dots" id="obDots"></div>
+    <h1 class="title" id="obTitle">Olá. Eu sou o EYVO.</h1>
+    <p class="sub" id="obSub">Durante sua viagem, vou monitorar sinais de fadiga e distração para ajudar a manter você seguro.</p>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" onclick="obNext()" id="obBtn">Continuar</button>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="profile">
+    <div class="eyebrow">Perfil</div>
+    <h1 class="title">Seus dados</h1>
+    <label class="field-label">Nome</label>
+    <input class="field" id="pName" placeholder="Nome completo">
+    <label class="field-label">Data de nascimento (opcional)</label>
+    <input class="field" id="pBirth" type="date">
+    <div class="spacer" style="min-height:16px"></div>
+    <button class="btn btn-primary" onclick="saveProfile()">Continuar</button>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="screen" id="contacts">
+    <div class="eyebrow">Segurança</div>
+    <h1 class="title">Contatos de emergência</h1>
+    <p class="sub">Serão avisados apenas se um possível incidente for detectado e você não responder.</p>
+    <div id="contactForm" style="margin-top:16px;">
+      <label class="field-label">Nome</label>
+      <input class="field" id="cName" placeholder="Nome do contato">
+      <label class="field-label">Parentesco</label>
+      <input class="field" id="cRel" placeholder="Ex: mãe, cônjuge, amigo">
+      <label class="field-label">Telefone</label>
+      <input class="field" id="cPhone" placeholder="(00) 00000-0000">
+      <div style="height:12px"></div>
+      <button class="btn btn-ghost" onclick="addContact()">+ Adicionar contato</button>
+    </div>
+    <div id="contactList" style="margin-top:16px;"></div>
+    <div class="spacer" style="min-height:16px"></div>
+    <button class="btn btn-primary" onclick="finishSetup()">Concluir configuração</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="screen" id="dashboard">
+    <div class="topbar">
+      <div><div class="hi" id="dashHi">Olá</div><div style="font-weight:600; font-size:16px;" id="dashName">Motorista</div></div>
+      <div class="icon-btn" onclick="go('history')">☰</div>
+    </div>
+    <div class="status-hero">
+      <div class="ring-wrap">
+        <svg class="ring" width="190" height="190" viewBox="0 0 190 190">
+          <circle class="ring-bg" cx="95" cy="95" r="82"></circle>
+          <circle class="ring-fg" id="ringFg" cx="95" cy="95" r="82" stroke-dasharray="515" stroke-dashoffset="60"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-score mono" id="scoreDash">92%</div>
+          <div class="ring-label">Atenção</div>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">ATENTO</div>
+    </div>
+    <div class="grid2">
+      <div class="mini-card"><div class="mini-label">Fadiga</div><div class="mini-value" id="fadigaVal">Baixa</div></div>
+      <div class="mini-card"><div class="mini-label">Câmera</div><div class="mini-value"><span class="dot-live"></span><span id="camStatus">—</span></div></div>
+      <div class="mini-card"><div class="mini-label">GPS</div><div class="mini-value"><span class="dot-live"></span><span id="gpsStatus">—</span></div></div>
+      <div class="mini-card"><div class="mini-label">IA</div><div class="mini-value"><span class="dot-live"></span>Monitorando</div></div>
+    </div>
+    <div class="notice" id="permBanner" style="display:none; border-color:var(--amber); cursor:pointer;" onclick="retryPermissions()">
+      <b>Câmera e/ou GPS bloqueados.</b> Toque aqui para pedir permissão novamente. Se nada acontecer, abra este arquivo numa aba própria do navegador (fora de pré-visualizações incorporadas) — é uma exigência de segurança do navegador para liberar câmera/localização.
+    </div>
+    <div class="spacer" style="min-height:14px"></div>
+    <button class="btn btn-primary" onclick="startTrip()" style="margin-bottom:88px;">Iniciar viagem</button>
+  </div>
+
+  <!-- TRIP MODE -->
+  <div class="screen" id="trip">
+    <div class="trip-top">
+      <button class="link" onclick="endTrip()">Encerrar</button>
+      <div class="mono" id="tripTimer" style="font-size:13px; color:var(--text-dim);">00:00</div>
+    </div>
+    <div class="trip-cam" onclick="retryCameraInTrip()">
+      <video id="camVideo" autoplay muted playsinline></video>
+      <canvas id="camOverlay" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+      <div class="hud">
+        <div class="row between">
+          <div class="hud-tag"><span class="dot-live"></span>FACE TRACKING</div>
+          <div class="hud-tag" id="hudAttention">92%</div>
+        </div>
+        <div class="row between" style="flex-wrap:wrap; gap:4px;">
+          <div class="hud-tag" id="hudAiStatus">IA: modo demo</div>
+          <div class="hud-tag mono" id="hudCounts">Piscadas 0 · Bocejos 0 · Microcochilos 0</div>
+        </div>
+        <div class="row between">
+          <div class="hud-tag" id="camFallbackTag" style="display:none;">CÂMERA BLOQUEADA</div>
+          <div class="hud-tag mono" id="tripGpsLive">GPS: aguardando…</div>
+        </div>
+      </div>
+    </div>
+    <div class="trip-mid">
+      <div class="ring-wrap" style="width:130px; height:130px;">
+        <svg class="ring" width="130" height="130" viewBox="0 0 130 130">
+          <circle class="ring-bg" cx="65" cy="65" r="56"></circle>
+          <circle class="ring-fg" id="ringFgTrip" cx="65" cy="65" r="56" stroke-dasharray="352" stroke-dashoffset="40"></circle>
+        </svg>
+        <div class="ring-center"><div class="ring-score mono" id="scoreTrip" style="font-size:26px;">92%</div></div>
+      </div>
+      <div class="trip-status-word" id="tripWord">Tudo normal</div>
+      <div class="trip-sub" id="tripSub">Mantendo monitoramento contínuo de fadiga e distração.</div>
+    </div>
+    <div class="voice-caption" id="voiceCaption">🔊 <span id="voiceText"></span></div>
+    <div class="trip-bottom">
+      <button class="btn btn-ghost" onclick="simulateFatigueRise()" style="font-size:12px; opacity:0.6;">(Demo) Simular aumento de fadiga</button>
+      <button class="sos-btn" onclick="triggerIncident()">🛑 Botão de emergência</button>
+    </div>
+
+    <!-- Incident overlay -->
+    <div id="incident">
+      <div class="eyebrow" style="color:var(--red)">Alerta</div>
+      <h1 class="title">Detectamos um possível incidente.</h1>
+      <div class="count-ring" style="margin-top:20px;"><div class="count-num" id="countNum">10</div></div>
+      <p class="sub">Você está bem?</p>
+      <div style="display:flex; gap:10px; margin-top:22px; width:100%;">
+        <button class="btn btn-ghost" onclick="resolveIncident(true)">Estou bem</button>
+        <button class="btn btn-danger" onclick="resolveIncident(false)">Preciso de ajuda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLACK BOX REPORT -->
+  <div class="screen" id="blackbox">
+    <div class="topbar">
+      <button class="link" onclick="go('history')">← Histórico</button>
+    </div>
+    <div class="eyebrow" style="margin-top:14px;">EYVO Black Box</div>
+    <h1 class="title" id="bbTitle">Incidente #00001</h1>
+    <div class="card" style="margin-top:16px;">
+      <div class="row between" style="padding:8px 0; border-bottom:1px solid var(--hair);"><span class="mini-label">Data / hora</span><span class="mono" id="bbTime">—</span></div>
+      <div class="row between" style="padding:8px 0; border-bottom:1px solid var(--hair);"><span class="mini-label">Localização</span><span class="mono" id="bbLoc">—</span></div>
+      <div class="row between" style="padding:8px 0; border-bottom:1px solid var(--hair);"><span class="mini-label">Nível de fadiga</span><span class="mono" id="bbFadiga">—</span></div>
+      <div class="row between" style="padding:8px 0; border-bottom:1px solid var(--hair);"><span class="mini-label">Atenção no momento</span><span class="mono" id="bbAtt">—</span></div>
+      <div class="row between" style="padding:8px 0; border-bottom:1px solid var(--hair);"><span class="mini-label">Resposta do motorista</span><span class="mono" id="bbResp">—</span></div>
+      <div class="row between" style="padding:8px 0;"><span class="mini-label">Contatos notificados</span><span class="mono" id="bbContacts">—</span></div>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--hair);">
+        <div class="mini-label" style="margin-bottom:8px;">CAPTURA DO MOMENTO</div>
+        <img id="bbScreenshot" style="width:100%; border-radius:12px; display:none; border:1px solid var(--hair);" />
+        <div id="bbScreenshotEmpty" class="sub" style="margin-top:4px;">Nenhuma imagem capturada.</div>
+      </div>
+    </div>
+    <div class="notice"><b>Nota:</b> a detecção de olhos fechados/bocejos usa análise real de landmarks faciais (MediaPipe) quando a câmera está ativa. Já a notificação aos contatos, neste protótipo, é apenas registrada localmente — envio real por SMS/telefone exige backend (ex: Twilio) e consentimento validado, não incluído nesta demonstração.</div>
+    <div style="height:88px"></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="screen" id="history">
+    <div class="eyebrow">Registro</div>
+    <h1 class="title">Histórico</h1>
+    <div class="card" style="margin-top:16px;">
+      <div class="mini-label" style="margin-bottom:8px;">VIAGENS</div>
+      <div id="tripListEmpty" class="sub" style="margin-top:0;">Nenhuma viagem registrada ainda.</div>
+      <div id="tripList"></div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <div class="mini-label" style="margin-bottom:8px;">INCIDENTES</div>
+      <div id="incListEmpty" class="sub" style="margin-top:0;">Nenhum incidente registrado.</div>
+      <div id="incList"></div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <div class="row between" style="margin-bottom:10px;"><div class="mini-label">CONTATOS DE EMERGÊNCIA</div><button class="link" onclick="go('contacts')">Editar</button></div>
+      <div id="histContacts"></div>
+    </div>
+    <div style="height:100px"></div>
+  </div>
+
+  <!-- TABBAR -->
+  <div class="tabbar" id="tabbar" style="display:none;">
+    <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ic">◎</span>Início</button>
+    <button class="tab-btn" data-tab="history" onclick="switchTab('history')"><span class="ic">▤</span>Histórico</button>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
