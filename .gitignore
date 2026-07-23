@@ -2,4 +2,6 @@ node_modules/
 backend/node_modules/
 .env
 *.log
+backend/data/
+backend/package-lock.json
 

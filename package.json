@@ -1,0 +1,13 @@
+{
+  "name": "eyvo-ai",
+  "version": "1.0.0",
+  "description": "EYVO AI - Monitoramento de Fadiga para Motoristas",
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "build": "cd backend && npm install"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}
+

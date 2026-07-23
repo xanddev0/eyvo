@@ -7,8 +7,12 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
 
+// ---- SERVE STATIC FRONTEND (production) ----
+const frontendPath = path.join(__dirname, '..', 'frontend');
+app.use(express.static(frontendPath));
+ 
 // ---- DATA DIRECTORY ----
 const DATA_DIR = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA_DIR)) {
@@ -102,9 +106,15 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// ---- FALLBACK to index.html (SPA) ----
+app.get('*', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
 // ---- START ----
 app.listen(PORT, () => {
   console.log(`🏁 EYVO AI Backend rodando em http://localhost:${PORT}`);
   console.log(`📁 Dados salvos em: ${DATA_DIR}`);
+  console.log(`🌐 Frontend servido em: http://localhost:${PORT}`);
 });
 

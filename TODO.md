@@ -1,32 +1,28 @@
-# EYVO AI - Funcionalidades Implementadas
+# EYVO AI - Publicação Online
 
-## ✅ Completas
+## ✅ Alterações Realizadas para Publicação
 
-### 1. Câmera / Detecção Facial
-- [x] Stream de câmera conectado ao `<video>` corretamente
-- [x] MediaPipe Face Mesh para detecção de landmarks faciais
-- [x] Cálculo de EAR (Eye Aspect Ratio) para olhos fechados
-- [x] Cálculo de MAR (Mouth Aspect Ratio) para bocejos
-- [x] Detecção de microcochilos (> 1.2s de olhos fechados)
+### 1. Backend (`backend/server.js`)
+- ✅ Adicionado `express.static()` para servir arquivos do frontend
+- ✅ Adicionado fallback `app.get('*')` para SPA
+- ✅ Aumentado limite do body parser para 50mb (para screenshots)
+- ✅ Frontend servido na mesma porta do backend
 
-### 2. Gravação Automática (Auto-Record)
-- [x] Inicia gravação quando olhos fechados ≥ 3s E atenção < 40%
-- [x] Captura frames a cada 1.5s durante a gravação
-- [x] Indicador visual "🔴 GRAVANDO N frames" no HUD
-- [x] Para gravação quando olhos abrirem OU atenção > 50%
-- [x] Cria incidente automaticamente com todos os frames capturados
+### 2. Frontend (`frontend/script.js`)
+- ✅ API_BASE alterado de `http://localhost:3001/api` para `window.location.origin + '/api'`
+- ✅ Funciona tanto localmente quanto em produção
 
-### 3. Alarme Crítico
-- [x] Alarme sonoro (beep agudo 880Hz) quando atenção ≤ 3%
-- [x] Overlay visual pulsante vermelho "🚨 ALARME CRÍTICO"
-- [x] Botão "Parar alarme" no overlay
-- [x] Para automaticamente quando atenção sobe acima de 3%
+### 3. Configuração de Deploy
+- ✅ `Procfile` criado (instrução para o Render)
+- ✅ `package.json` raiz criado (configuração do projeto)
+- ✅ `.gitignore` atualizado (ignora dados e lockfiles)
+- ✅ Dependências instaladas e testadas
 
-### 4. Incidentes / Black Box
-- [x] Botão de emergência manual (SOS com contagem regressiva)
-- [x] Captura de screenshot manual no momento do incidente
-- [x] Relatório Black Box com data, local, fadiga, atenção
-- [x] Exibição de múltiplos screenshots em grid (2 colunas)
-- [x] Tipo de detecção: Manual ou Automático
-- [x] Histórico de viagens e incidentes
+### 4. Testes Realizados
+- ✅ Servidor inicia corretamente
+- ✅ Health check API respondendo (`/api/health`)
+- ✅ Frontend sendo servido corretamente (`index.html`)
+- ✅ Porta configurável via `process.env.PORT`
+
+## 🚀 Próximo Passo: Fazer o Deploy no Render.com
 
